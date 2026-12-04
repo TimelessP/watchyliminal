@@ -1,0 +1,105 @@
+
+===== WATCHY HARDWARE PROBE =====
+chip model 1 rev 101 cores 2, cpu 240 MHz
+boot #1, reset reason 1, wake cause 0 (cold boot / reset)
+I2C devices: 0x18(BMA423 accel) 0x51(PCF8563 RTC)
+BMA4xx @0x18 chip id 0x13 (BMA423 = 0x13)
+PCF8563 ctrl1=0x08 ctrl2=0x4A VL(low-voltage flag)=0 time 2026-12-04 23:12:43
+GPIO26 MENU (bottom-left)       idle=0
+GPIO25 BACK (top-left)          idle=0
+GPIO35 UP   (top-right, v2.0)   idle=0
+GPIO4  DOWN (bottom-right)      idle=0
+GPIO32 UP   (v1.0/v1.5 only)    idle=0
+GPIO32 with pull-up=1 pull-down=0 -> FLOATING (not wired to a button)
+ADC GPIO33:  434 mV at pin  -> x2 divider = 0.868 V
+ADC GPIO34: 2114 mV at pin  -> x2 divider = 4.228 V
+ADC GPIO35:  142 mV at pin  -> x2 divider = 0.284 V
+Logging button edges for 20 s...
+Deep sleep: press any button to wake (watch which GPIO woke us).
+
+===== WATCHY HARDWARE PROBE =====
+chip model 1 rev 101 cores 2, cpu 240 MHz
+boot #2, reset reason 8, wake cause 3 (EXT1, GPIO bits: 25)
+I2C devices: 0x18(BMA423 accel) 0x51(PCF8563 RTC)
+BMA4xx @0x18 chip id 0x13 (BMA423 = 0x13)
+PCF8563 ctrl1=0x08 ctrl2=0x4A VL(low-voltage flag)=0 time 2026-12-04 23:13:43
+GPIO26 MENU (bottom-left)       idle=0
+GPIO25 BACK (top-left)          idle=0
+GPIO35 UP   (top-right, v2.0)   idle=0
+GPIO4  DOWN (bottom-right)      idle=0
+GPIO32 UP   (v1.0/v1.5 only)    idle=0
+GPIO32 with pull-up=1 pull-down=0 -> FLOATING (not wired to a button)
+ADC GPIO33:  474 mV at pin  -> x2 divider = 0.948 V
+ADC GPIO34: 2118 mV at pin  -> x2 divider = 4.236 V
+ADC GPIO35:  142 mV at pin  -> x2 divider = 0.284 V
+Logging button edges for 20 s...
+[  6773 ms] GPIO26 -> 1
+[  7063 ms] GPIO26 -> 0
+[  9569 ms] GPIO35 -> 1
+[  9875 ms] GPIO35 -> 0
+[ 11057 ms] GPIO4 -> 1
+[ 11369 ms] GPIO4 -> 0
+Deep sleep: press any button to wake (watch which GPIO woke us).
+
+===== WATCHY HARDWARE PROBE =====
+chip model 1 rev 101 cores 2, cpu 240 MHz
+boot #1, reset reason 1, wake cause 0 (cold boot / reset)
+I2C devices: 0x18(BMA423 accel) 0x51(PCF8563 RTC)
+BMA4xx @0x18 chip id 0x13 (BMA423 = 0x13)
+PCF8563 ctrl1=0x08 ctrl2=0x0A VL(low-voltage flag)=0 time 2026-12-04 23:16:21
+GPIO26 MENU (bottom-left)       idle=0
+GPIO25 BACK (top-left)          idle=0
+GPIO35 UP   (top-right, v2.0)   idle=0
+GPIO4  DOWN (bottom-right)      idle=1
+GPIO32 UP   (v1.0/v1.5 only)    idle=0
+GPIO32 with pull-up=1 pull-down=0 -> FLOATING (not wired to a button)
+ADC GPIO33:  552 mV at pin  -> x2 divider = 1.104 V
+ADC GPIO34: 2115 mV at pin  -> x2 divider = 4.230 V
+ADC GPIO35:  142 mV at pin  -> x2 divider = 0.284 V
+Logging button edges for 20 s...
+[  6708 ms] GPIO25 -> 1
+[  7068 ms] GPIO25 -> 0
+[  7914 ms] GPIO26 -> 1
+[  8196 ms] GPIO26 -> 0
+[  9032 ms] GPIO35 -> 1
+[  9364 ms] GPIO35 -> 0
+[ 10128 ms] GPIO4 -> 1
+[ 10414 ms] GPIO4 -> 0
+Deep sleep: press any button to wake (watch which GPIO woke us).
+
+===== WATCHY HARDWARE PROBE =====
+chip model 1 rev 101 cores 2, cpu 240 MHz
+boot #2, reset reason 8, wake cause 3 (EXT1, GPIO bits: 35)
+I2C devices: 0x18(BMA423 accel) 0x51(PCF8563 RTC)
+BMA4xx @0x18 chip id 0x13 (BMA423 = 0x13)
+PCF8563 ctrl1=0x08 ctrl2=0x0A VL(low-voltage flag)=0 time 2026-12-04 23:17:02
+GPIO26 MENU (bottom-left)       idle=0
+GPIO25 BACK (top-left)          idle=0
+GPIO35 UP   (top-right, v2.0)   idle=1
+GPIO4  DOWN (bottom-right)      idle=0
+GPIO32 UP   (v1.0/v1.5 only)    idle=0
+GPIO32 with pull-up=1 pull-down=0 -> FLOATING (not wired to a button)
+ADC GPIO33:  400 mV at pin  -> x2 divider = 0.800 V
+ADC GPIO34: 2117 mV at pin  -> x2 divider = 4.234 V
+ADC GPIO35: 3118 mV at pin  -> x2 divider = 6.236 V
+Logging button edges for 20 s...
+Deep sleep: press any button to wake (watch which GPIO woke us).
+
+===== WATCHY HARDWARE PROBE =====
+chip model 1 rev 101 cores 2, cpu 240 MHz
+boot #3, reset reason 8, wake cause 3 (EXT1, GPIO bits: 35)
+I2C devices: 0x18(BMA423 accel) 0x51(PCF8563 RTC)
+BMA4xx @0x18 chip id 0x13 (BMA423 = 0x13)
+PCF8563 ctrl1=0x08 ctrl2=0x0A VL(low-voltage flag)=0 time 2026-12-04 23:17:22
+GPIO26 MENU (bottom-left)       idle=0
+GPIO25 BACK (top-left)          idle=0
+GPIO35 UP   (top-right, v2.0)   idle=1
+GPIO4  DOWN (bottom-right)      idle=0
+GPIO32 UP   (v1.0/v1.5 only)    idle=0
+GPIO32 with pull-up=1 pull-down=0 -> FLOATING (not wired to a button)
+ADC GPIO33:  387 mV at pin  -> x2 divider = 0.774 V
+ADC GPIO34: 2114 mV at pin  -> x2 divider = 4.228 V
+ADC GPIO35: 3118 mV at pin  -> x2 divider = 6.236 V
+Logging button edges for 20 s...
+[ 15961 ms] GPIO35 -> 0
+Deep sleep: press any button to wake (watch which GPIO woke us).

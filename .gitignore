@@ -1,0 +1,26 @@
+# PlatformIO build output and downloaded libraries
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Editor clutter
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Your personal build configuration (Wi-Fi, location...). Copy from
+# include/user_config.example.h. Never commit it.
+include/user_config.h
+
+# Flash backups can contain Wi-Fi credentials: keep them out of git.
+*.flashbackup.bin
+backups/
+
+# Simulator scratch output (the curated screenshots live in docs/screenshots)
+build/
