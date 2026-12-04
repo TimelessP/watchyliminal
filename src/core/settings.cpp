@@ -85,7 +85,9 @@ bool sanitize(Settings &s) {
     setDefaults(s);
     return false;
   }
-  if (fix(zoneValid(s.homeZone))) copyZone(s.homeZone, "Etc/UTC");
+  // A city this firmware does not know (say, settings saved by a newer
+  // version) falls back to the build's default home.
+  if (fix(zoneValid(s.homeZone))) copyZone(s.homeZone, LIMINAL_DEFAULT_ZONE);
   for (auto &z : s.worldZones)
     if (fix(zoneValid(z))) copyZone(z, "Etc/UTC");
   if (fix(s.quietFrom < 24)) s.quietFrom = 22;

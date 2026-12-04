@@ -73,9 +73,19 @@ def contact_sheet(images: list[tuple[str, Image.Image]], path: pathlib.Path, col
     sheet.save(path)
 
 
+# A walk through everything: each face, then every menu and editor.
+DEFAULT_TOUR = "DDDDD UUUUU B MDMDBB DD MBMB DDDMB DDDDMDMBB DDDDDMB DDDDDDMDDDMB DDDDDDDDDMB B . w"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--tour", action="store_true", help="also run the scripted button tour")
+    ap.add_argument(
+        "--tour",
+        nargs="?",
+        const=DEFAULT_TOUR,
+        metavar="KEYS",
+        help="also run a scripted button tour (keys as in src/platform/sim/script.cpp)",
+    )
     ap.add_argument("--no-build", action="store_true", help="reuse the last simulator build")
     args = ap.parse_args()
 
@@ -100,8 +110,7 @@ def main() -> None:
     if args.tour:
         tour = BUILD / "tour"
         tour.mkdir()
-        keys = "DDDDDUUUUU M DD M B B"  # see docs/screenshots/README or sim_platform.cpp
-        subprocess.run([str(program), "script", str(tour), keys], check=True)
+        subprocess.run([str(program), "script", str(tour), args.tour], check=True)
         frames = [(p.stem, to_png(p, p.with_suffix(".png"))) for p in sorted(tour.glob("*.pbm"))]
         if frames:
             contact_sheet(frames, BUILD / "sheet-tour.png", cols=6)
