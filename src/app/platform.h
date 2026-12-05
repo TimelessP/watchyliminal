@@ -51,7 +51,6 @@ struct Diagnostics {
   bool accelerometerOk = false;
   float batteryVolts = 0;
   uint32_t freeHeapBytes = 0;
-  uint32_t wakeCount = 0;
   char wifiSsid[33] = "";
   char firmwareVersion[16] = "";
 };

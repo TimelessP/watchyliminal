@@ -60,6 +60,26 @@ def to_png(pbm: pathlib.Path, png: pathlib.Path) -> Image.Image:
     return rgb
 
 
+def run_script(program: pathlib.Path, outdir: pathlib.Path, keys: str) -> pathlib.Path | None:
+    """Run a key script; return the last frame drawn before the watch timed out."""
+    outdir.mkdir(parents=True, exist_ok=True)
+    subprocess.run([str(program), "script", str(outdir), keys], check=True, stdout=subprocess.DEVNULL)
+    frames = [p for p in sorted(outdir.glob("*.pbm")) if "timeout" not in p.stem]
+    return frames[-1] if frames else None
+
+
+def hero_strip(images: list[Image.Image], path: pathlib.Path) -> None:
+    """Faces side by side with a little air between them."""
+    if not images:
+        return
+    w, h = images[0].size
+    gap = 24
+    strip = Image.new("RGB", (len(images) * (w + gap) - gap, h), (255, 255, 255))
+    for i, im in enumerate(images):
+        strip.paste(im, (i * (w + gap), 0))
+    strip.save(path)
+
+
 def contact_sheet(images: list[tuple[str, Image.Image]], path: pathlib.Path, cols: int = 4) -> None:
     w, h = images[0][1].size
     pad, label = 16, 18
@@ -72,6 +92,24 @@ def contact_sheet(images: list[tuple[str, Image.Image]], path: pathlib.Path, col
         sheet.paste(im, (x, y + label))
     sheet.save(path)
 
+
+# Screens reached by pressing buttons, for the README: name -> keys pressed
+# after boot (see src/platform/sim/script.cpp). The last frame before the
+# watch times out is kept.
+README_MENUS = {
+    "menu-settings": "MD",
+    "menu-time-zone": "MM",
+    "menu-set-time": "MDM",
+    "menu-display": "MDDDDDM",
+}
+
+# The strip at the top of the README.
+HERO_FRAMES = [
+    "time-london-winter-evening-light",
+    "calendar-london-winter-evening-light",
+    "sky-london-winter-evening-dark",
+    "world-london-winter-evening-light",
+]
 
 # A walk through everything: each face, then every menu and editor.
 DEFAULT_TOUR = "DDDDD UUUUU B MDMDBB DD MBMB DDDMB DDDDMDMBB DDDDDMB DDDDDDMDDDMB DDDDDDDDDMB B . w"
@@ -120,6 +158,11 @@ def main() -> None:
     for name in README_FRAMES:
         if name in by_name:
             by_name[name].save(out / f"{name}.png")
+    for name, keys in README_MENUS.items():
+        frame = run_script(program, BUILD / "menus" / name, keys)
+        if frame:
+            to_png(frame, out / f"{name}.png")
+    hero_strip([by_name[n] for n in HERO_FRAMES if n in by_name], out / "hero.png")
     print(f"rendered {len(images)} frames into {BUILD.relative_to(ROOT)}; README images in docs/screenshots")
 
 

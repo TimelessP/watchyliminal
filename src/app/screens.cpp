@@ -148,11 +148,11 @@ void onOff(char *buf, int n, bool v) { snprintf(buf, n, "%s", v ? "ON" : "OFF");
 void more(App &, char *buf, int n) { snprintf(buf, n, ">"); }
 void hourValue(char *buf, int n, int h) { snprintf(buf, n, "%02d:00", h); }
 
-// "NOW", "12M AGO", "3H AGO", "2D AGO", or "NEVER".
+// "JUST NOW", "12M AGO", "3H AGO", "2D AGO", or "NEVER".
 void ago(char *buf, int n, EpochSeconds then, EpochSeconds now) {
   if (then == 0) { snprintf(buf, n, "NEVER"); return; }
   const int64_t s = now - then;
-  if (s < 90) snprintf(buf, n, "NOW");
+  if (s < 90) snprintf(buf, n, "JUST NOW");
   else if (s < 3600) snprintf(buf, n, "%dM AGO", static_cast<int>(s / 60));
   else if (s < 2 * 86400) snprintf(buf, n, "%dH AGO", static_cast<int>(s / 3600));
   else snprintf(buf, n, "%dD AGO", static_cast<int>(s / 86400));
@@ -392,7 +392,7 @@ class AboutScreen : public Screen {
     if (s.lastTimeSync) snprintf(lines[n++], 40, "CLOCK WAS %+lds OFF", static_cast<long>(s.lastClockError));
     snprintf(lines[n++], 40, "WI-FI %s", d.wifiSsid[0] ? d.wifiSsid : "NOT SET");
     snprintf(lines[n++], 40, "TZDATA %s  ZONES %d", kTzdataVersion, kZoneCount);
-    snprintf(lines[n++], 40, "WAKES %lu  RAM %luK", static_cast<unsigned long>(d.wakeCount),
+    snprintf(lines[n++], 40, "WAKES %lu  RAM %luK", static_cast<unsigned long>(app.state().wakeCount),
              static_cast<unsigned long>(d.freeHeapBytes / 1024));
     for (int i = 0; i < n; ++i) drawTextFit(c, kFontSmall, kMargin, 46 + i * 17, lines[i], t.fg, kContentWidth);
   }

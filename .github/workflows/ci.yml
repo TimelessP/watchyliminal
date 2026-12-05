@@ -1,0 +1,52 @@
+# Runs on every push and pull request: unit tests, the simulator and both
+# firmware builds. Renders the screens as a downloadable artifact so
+# visual changes can be reviewed without a watch.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install PlatformIO
+        run: uv tool install platformio
+      - name: Cache PlatformIO
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
+      - name: Unit tests
+        run: pio test -e native
+      - name: Render screens
+        run: uv run tools/screenshots/render.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screens
+          path: build/screens/*.png
+
+  firmware:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        env: [watchy, watchy-v15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install PlatformIO
+        run: uv tool install platformio
+      - name: Cache PlatformIO
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
+      - name: Build ${{ matrix.env }}
+        run: pio run -e ${{ matrix.env }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ matrix.env }}
+          path: .pio/build/${{ matrix.env }}/firmware.bin

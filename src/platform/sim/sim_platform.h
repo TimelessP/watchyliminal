@@ -174,7 +174,6 @@ class SimPlatform : public Platform {
     d.accelerometerOk = true;
     d.batteryVolts = volts;
     d.freeHeapBytes = 214000;
-    d.wakeCount = 1234;
     snprintf(d.wifiSsid, sizeof d.wifiSsid, "%s", wifi ? "HomeNetwork" : "");
     snprintf(d.firmwareVersion, sizeof d.firmwareVersion, "sim");
     return d;

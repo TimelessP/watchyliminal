@@ -4,8 +4,8 @@
 // -----------
 // The screen is 200 x 200 pixels. Content sits inside an 8 px margin, and
 // vertical rhythm uses multiples of 4 px. Text sizes come from the Liminal
-// Rounded family (gfx/font.h): Hero 66, Large 30, Medium 16, Small 10 px
-// cap height.
+// Rounded family (gfx/font.h): Hero 66, Large 30, Medium 16, Compact 13 and
+// Small 10 px cap height.
 //
 // Colour
 // ------
