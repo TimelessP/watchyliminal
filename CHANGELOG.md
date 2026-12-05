@@ -5,6 +5,8 @@
 - The Picture face is now part of the cycle by default, as its last page.
   Watches upgrading from 1.0.0 get it switched on once, keeping all other
   settings; it can be hidden under *Display › Faces*.
+- Weather fetches retry once after a failed request, and the serial log
+  says why a request failed.
 
 ## 1.0.0 (2026-12-05)
 

@@ -408,13 +408,19 @@ bool Esp32Platform::fetchWeather(float latitude, float longitude, WeatherReport 
   if (!http.begin(url)) return false;
   const int code = http.GET();
   if (code != 200) {
+    // Negative codes are connection errors (see HTTPClient.h), e.g. -1
+    // "connection refused", -11 "read timeout".
+    Serial.printf("weather: HTTP %d %s\n", code, code < 0 ? HTTPClient::errorToString(code).c_str() : "");
     http.end();
     return false;
   }
   JsonDocument doc;
   const DeserializationError err = deserializeJson(doc, http.getString());
   http.end();
-  if (err) return false;
+  if (err) {
+    Serial.printf("weather: bad JSON (%s)\n", err.c_str());
+    return false;
+  }
   JsonObject current = doc["current"];
   if (current.isNull() || current["temperature_2m"].isNull()) return false;
   out.temperatureC = current["temperature_2m"].as<float>();
@@ -434,7 +440,15 @@ SyncResult Esp32Platform::sync(float latitude, float longitude, bool wantWeather
   if (connectWifi(12000)) {
     r.wifiConnected = true;
     r.timeUpdated = syncTime(r);
-    if (wantWeather) r.weatherUpdated = fetchWeather(latitude, longitude, r.weather);
+    if (wantWeather) {
+      // One retry: a fresh connection sometimes fails its first request
+      // (DNS or TCP hiccups), and a second try costs well under a second.
+      r.weatherUpdated = fetchWeather(latitude, longitude, r.weather);
+      if (!r.weatherUpdated) {
+        delay(500);
+        r.weatherUpdated = fetchWeather(latitude, longitude, r.weather);
+      }
+    }
   }
   wifiOff();
   buttons_.reset(readButtonLevels(), ::millis());
