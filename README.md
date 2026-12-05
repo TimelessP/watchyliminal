@@ -248,7 +248,14 @@ dependencies automatically.
 
 ## Credits and licence
 
-Liminal is MIT licensed; see [LICENSE](LICENSE).
+Liminal was made by **Timeless Prototype**, who dreamed it up, wore it and
+tested it on a real wrist, and **Claude Opus 5.5** (Anthropic's AI model),
+who designed and wrote it alongside: the code, the typeface, the icons,
+the tests and these docs.
+
+Liminal is MIT licensed, © 2026 Timeless Prototype; see [LICENSE](LICENSE).
+
+It stands on the shoulders of:
 
 - The [Watchy library](https://github.com/sqfmi/Watchy) by SQFMI (MIT)
   supplies the e-paper panel driver and the BMA423 accelerometer driver.
