@@ -35,7 +35,7 @@
 #define LIMINAL_DEFAULT_STEP_GOAL 8000
 #endif
 #ifndef LIMINAL_DEFAULT_LOGO_FACE
-#define LIMINAL_DEFAULT_LOGO_FACE false
+#define LIMINAL_DEFAULT_LOGO_FACE true
 #endif
 
 namespace liminal {
@@ -81,6 +81,14 @@ bool sanitize(Settings &s) {
     if (!condition) ok = false;
     return !condition;
   };
+  // Version 1 has the same layout as 2; it only lacked the Picture face in
+  // the rotation, which 2 turns on (it can be switched off again under
+  // Display > Faces).
+  if (s.version == 1) {
+    s.enabledFaces |= static_cast<uint8_t>(1u << static_cast<int>(Face::kLogo));
+    s.version = 2;
+    ok = false;
+  }
   if (fix(s.version == Settings::kVersion)) {
     setDefaults(s);
     return false;

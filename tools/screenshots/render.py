@@ -40,6 +40,7 @@ README_FRAMES = [
     "sky-london-winter-evening-light",
     "activity-london-winter-evening-light",
     "world-london-winter-evening-dark",
+    "logo-london-winter-evening-light",
 ]
 
 

@@ -120,9 +120,7 @@ pio pkg exec -p tool-esptoolpy -- esptool.py write_flash 0 my-watchy-backup.bin
 | ![Sun and moon face](docs/screenshots/sky-london-winter-evening-light.png) | **Sun & Moon**: sunrise, sunset and day length, with how much longer or shorter today is than yesterday. Below: the moon as it looks tonight, its phase and the next full or new moon. In the southern hemisphere the moon is drawn the way you see it there. Near the poles it says *midnight sun* or *polar night*. |
 | ![Activity face](docs/screenshots/activity-london-winter-evening-light.png) | **Activity**: steps today against your goal, the last eight days as a chart, battery voltage and the day of the year. |
 | ![World face](docs/screenshots/world-london-winter-evening-dark.png) | **World**: your home time and three other cities, each with its offset from home and the day there. Shown here in dark mode. |
-
-There is also a **Picture** face (off by default) that shows a full-screen
-200×200 image; see [Personalising your build](#personalising-your-build).
+| ![Picture face](docs/screenshots/logo-london-winter-evening-light.png) | **Picture**: the last page of the cycle, a full-screen 200×200 image. Put your own there (see [Personalising your build](#personalising-your-build)), or hide it under *Display › Faces*. |
 
 ## Settings
 
@@ -179,8 +177,7 @@ what you need:
 
 **Your own picture:** replace `assets/images/logo.png` with any 200×200
 image (it is turned into black and white), run
-`uv run tools/icongen/build_icons.py`, then build and flash. Turn the
-Picture face on under *Display › Faces*.
+`uv run tools/icongen/build_icons.py`, then build and flash.
 
 **More cities:** add them to `CITIES` in `tools/zonegen/gen_zones.py` and
 run it; see [For developers](#for-developers).

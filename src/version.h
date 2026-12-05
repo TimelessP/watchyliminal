@@ -3,4 +3,4 @@
 
 #pragma once
 
-#define LIMINAL_VERSION "1.0.0"
+#define LIMINAL_VERSION "1.1.0"

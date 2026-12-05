@@ -47,7 +47,7 @@ int runGallery(const char *outDir) {
     Settings settings;
     setDefaults(settings);
     strncpy(settings.homeZone, sc.zone, sizeof settings.homeZone - 1);
-    settings.enabledFaces = 0xFF;  // include the logo face in the gallery
+    settings.enabledFaces = 0xFF;  // every face
 
     const ZoneInfo &home = kZones[findZoneIndex(sc.zone, 0)];
     TimeZoneRule rule;
@@ -83,7 +83,7 @@ int runGallery(const char *outDir) {
       ctx.stepHistory = history;
       ctx.weather = &weather;
       ctx.wifiConfigured = sc.weather;
-      ctx.pageCount = static_cast<int>(Face::kCount) - 1;
+      ctx.pageCount = static_cast<int>(Face::kCount);
       for (int f = 0; f < static_cast<int>(Face::kCount); ++f) {
         ctx.pageIndex = f;
         Canvas canvas;

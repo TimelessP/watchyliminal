@@ -17,5 +17,6 @@
 // #define LIMINAL_DEFAULT_FAHRENHEIT false
 // #define LIMINAL_DEFAULT_STEP_GOAL 8000
 
-// Show the full-screen picture face (assets/images/logo.png) by default.
-// #define LIMINAL_DEFAULT_LOGO_FACE true
+// Leave the full-screen picture face (assets/images/logo.png) out of the
+// rotation by default.
+// #define LIMINAL_DEFAULT_LOGO_FACE false

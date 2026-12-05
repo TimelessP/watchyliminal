@@ -93,8 +93,9 @@ returns, grouped into nine skies.
   people who own a Watchy like to know.
 - **World.** Four rows, each a city, its time, its offset from home and
   its weekday. The weekday matters across the date line.
-- **Picture.** A full-screen image for those who want their watch to be
-  theirs. Off by default.
+- **Picture.** The last page of the cycle: a full-screen image that makes
+  the watch someone's own. It has no page pips, so nothing interrupts the
+  picture.
 
 ## Refreshing the e-paper
 

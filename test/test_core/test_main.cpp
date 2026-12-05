@@ -46,7 +46,7 @@ void test_defaults_are_sane() {
   TEST_ASSERT_TRUE(sanitize(s));  // defaults need no fixing
   TEST_ASSERT_EQUAL_STRING("Europe/London", s.homeZone);
   TEST_ASSERT_TRUE(faceEnabled(s, Face::kTime));
-  TEST_ASSERT_FALSE(faceEnabled(s, Face::kLogo));
+  TEST_ASSERT_TRUE(faceEnabled(s, Face::kLogo));
 }
 
 void test_sanitize_repairs_garbage() {
@@ -59,6 +59,19 @@ void test_sanitize_repairs_garbage() {
   TEST_ASSERT_TRUE(s.syncMinutes >= 15);
   TEST_ASSERT_TRUE(faceEnabled(s, Face::kTime));  // the time face can never be hidden
   TEST_ASSERT_TRUE(sanitize(s));                  // and the result is stable
+}
+
+void test_version_1_settings_gain_the_picture_face() {
+  Settings s;
+  setDefaults(s);
+  s.version = 1;
+  s.enabledFaces = 0x1F;  // 1.0.0 defaults: every face but the picture
+  s.darkMode = true;      // a choice the wearer made
+  TEST_ASSERT_FALSE(sanitize(s));
+  TEST_ASSERT_EQUAL(Settings::kVersion, s.version);
+  TEST_ASSERT_TRUE(faceEnabled(s, Face::kLogo));
+  TEST_ASSERT_TRUE(s.darkMode);  // kept, not reset to defaults
+  TEST_ASSERT_TRUE(sanitize(s));
 }
 
 void test_sanitize_unknown_zone() {
@@ -109,6 +122,7 @@ int main() {
   RUN_TEST(test_battery_midpoints);
   RUN_TEST(test_defaults_are_sane);
   RUN_TEST(test_sanitize_repairs_garbage);
+  RUN_TEST(test_version_1_settings_gain_the_picture_face);
   RUN_TEST(test_sanitize_unknown_zone);
   RUN_TEST(test_every_zone_parses);
   RUN_TEST(test_wmo_codes);

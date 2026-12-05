@@ -95,11 +95,11 @@ void test_lost_rtc_memory_is_a_cold_boot() {
 void test_up_from_home_goes_to_previous_face() {
   Watch w;
   w.tap(Button::kUp);
-  TEST_ASSERT_EQUAL(face(Face::kWorld), w.state.face);  // wraps; the logo face is off by default
+  TEST_ASSERT_EQUAL(face(Face::kLogo), w.state.face);  // wraps to the last face, the picture
   w.tap(Button::kUp);
-  TEST_ASSERT_EQUAL(face(Face::kActivity), w.state.face);
-  w.tap(Button::kDown);
   TEST_ASSERT_EQUAL(face(Face::kWorld), w.state.face);
+  w.tap(Button::kDown);
+  TEST_ASSERT_EQUAL(face(Face::kLogo), w.state.face);
   w.tap(Button::kDown);
   TEST_ASSERT_EQUAL(face(Face::kTime), w.state.face);
 }
