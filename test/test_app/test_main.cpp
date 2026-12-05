@@ -126,6 +126,14 @@ void test_presses_during_a_refresh_are_not_lost() {
   TEST_ASSERT_EQUAL(frames + 1, w.sim.frames);
 }
 
+void test_press_during_a_tick_refresh_is_handled() {
+  Watch w;
+  w.sim.fastFingers = true;  // the press is already queued when the tick's refresh ends
+  w.sim.press(Button::kDown);
+  w.tick();
+  TEST_ASSERT_EQUAL(face(Face::kCalendar), w.state.face);
+}
+
 void test_disabled_faces_are_skipped() {
   Watch w;
   w.state.settings.enabledFaces &= static_cast<uint8_t>(~(1u << face(Face::kSky)));
@@ -276,6 +284,7 @@ int main() {
   RUN_TEST(test_up_from_home_goes_to_previous_face);
   RUN_TEST(test_presses_within_one_wake);
   RUN_TEST(test_presses_during_a_refresh_are_not_lost);
+  RUN_TEST(test_press_during_a_tick_refresh_is_handled);
   RUN_TEST(test_disabled_faces_are_skipped);
   RUN_TEST(test_back_goes_home_then_toggles_dark_mode);
   RUN_TEST(test_menu_times_out_back_to_the_face);

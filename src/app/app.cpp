@@ -66,6 +66,10 @@ void App::minuteTick() {
   push(makeFaceScreen());
   redraw();
   pop();
+  // A button tapped while the screen was refreshing has been queued by the
+  // platform (and may already be released, so it would not wake us again):
+  // handle it now instead of sleeping on it.
+  if (const ButtonEvent e = platform_.nextButton(0)) interactive(e.button);
 }
 
 // ---------------------------------------------------------------------------
